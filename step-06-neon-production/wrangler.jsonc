@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-06",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-12",
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-06.fahadkhanreal.workers.dev"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-06-auth",
+      "database_id": "63ad5ea9-3a56-4312-a697-5940b71ae4c4"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "3ba49cb1b48b46ba8a6ca895ed243ce6",
+      "localConnectionString": "postgresql://app_user:local@127.0.0.1:5432/neondb"
+    }
+  ]
+}
