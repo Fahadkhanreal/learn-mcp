@@ -1,0 +1,76 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-14",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-12",
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-14.fahadkhanreal.workers.dev"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "learn-mcp-step-14-sales-report",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "SalesReportWorkflow"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_IMPORT_QUEUE",
+        "queue": "learn-mcp-step-14-order-imports-fahadkhanreal"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "learn-mcp-step-14-order-imports-fahadkhanreal",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-14-order-imports-fahadkhanreal-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-14-order-imports-fahadkhanreal-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      }
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS",
+      "id": "a4c4c4875cc843928b2c4a395143975f"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-14-auth",
+      "database_id": "b94d78b4-e79c-480e-ae76-f721e90483f8"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "85d82bca0b624e62ba7f9652535ea0b8",
+      "localConnectionString": "postgresql://app_user:local@127.0.0.1:5432/neondb"
+    }
+  ]
+}
