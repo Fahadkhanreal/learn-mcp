@@ -1,0 +1,93 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-16",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-12",
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-16.fahadkhanreal.workers.dev"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_STATE",
+        "class_name": "UserState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["UserState"]
+    }
+  ],
+  "workflows": [
+    {
+      "name": "learn-mcp-step-16-sales-report",
+      "binding": "SALES_REPORT_WORKFLOW",
+      "class_name": "SalesReportWorkflow"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ORDER_IMPORT_QUEUE",
+        "queue": "learn-mcp-step-16-order-imports-fahadkhanreal"
+      },
+      {
+        "binding": "ORDER_EVENT_QUEUE",
+        "queue": "learn-mcp-step-16-events-fahadkhanreal"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "learn-mcp-step-16-order-imports-fahadkhanreal",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-16-order-imports-fahadkhanreal-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-16-order-imports-fahadkhanreal-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      },
+      {
+        "queue": "learn-mcp-step-16-events-fahadkhanreal",
+        "max_batch_size": 10,
+        "max_batch_timeout": 2,
+        "max_retries": 3,
+        "dead_letter_queue": "learn-mcp-step-16-events-fahadkhanreal-dlq"
+      },
+      {
+        "queue": "learn-mcp-step-16-events-fahadkhanreal-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 1
+      }
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "SETTINGS",
+      "id": "e8d80cb49fd54adaac101e3a71a5b44c"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-16-auth",
+      "database_id": "51b7b37e-2bc2-4b0e-985e-f76c94a72d14"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "85d82bca0b624e62ba7f9652535ea0b8",
+      "localConnectionString": "postgresql://app_user:local@127.0.0.1:5432/neondb"
+    }
+  ]
+}
