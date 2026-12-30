@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development (never commit .dev.vars)
+BETTER_AUTH_SECRET=replace-with-a-32-byte-random-secret
+BETTER_AUTH_URL=http://localhost:8787
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require

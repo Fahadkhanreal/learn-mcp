@@ -1,0 +1,86 @@
+[
+  {
+    "orgId": "org-alpha",
+    "query": "Can I give a discount to a new customer?",
+    "expectedDocument": "discounts.md",
+    "expectedLine": 1,
+    "abstain": false
+  },
+  {
+    "orgId": "org-alpha",
+    "query": "What is our returns rule for opened items?",
+    "expectedDocument": "returns.md",
+    "expectedLine": 2,
+    "abstain": false
+  },
+  {
+    "orgId": "org-alpha",
+    "query": "How long do unopened goods have for a refund?",
+    "expectedDocument": "returns.md",
+    "expectedLine": 1,
+    "abstain": false
+  },
+  {
+    "orgId": "org-alpha",
+    "query": "What are the invoice payment terms?",
+    "expectedDocument": "credit-terms.md",
+    "expectedLine": 1,
+    "abstain": false
+  },
+  {
+    "orgId": "org-alpha",
+    "query": "When does an overdue account go on credit hold?",
+    "expectedDocument": "credit-terms.md",
+    "expectedLine": 2,
+    "abstain": false
+  },
+  {
+    "orgId": "org-alpha",
+    "query": "What is the employee parking garage code?",
+    "expectedDocument": null,
+    "expectedLine": null,
+    "abstain": true
+  },
+  {
+    "orgId": "org-beta",
+    "query": "What discount percentage can a new customer get?",
+    "expectedDocument": "discounts.md",
+    "expectedLine": 1,
+    "abstain": false
+  },
+  {
+    "orgId": "org-beta",
+    "query": "Are bulk volume discounts allowed over 50 units?",
+    "expectedDocument": "discounts.md",
+    "expectedLine": 2,
+    "abstain": false
+  },
+  {
+    "orgId": "org-beta",
+    "query": "What happens if an opened item arrives damaged?",
+    "expectedDocument": "returns.md",
+    "expectedLine": 2,
+    "abstain": false
+  },
+  {
+    "orgId": "org-beta",
+    "query": "How are refunds paid out after inspection?",
+    "expectedDocument": "returns.md",
+    "expectedLine": 3,
+    "abstain": false
+  },
+  {
+    "orgId": "org-beta",
+    "query": "Are wholesale accounts Net 30?",
+    "expectedDocument": "credit-terms.md",
+    "expectedLine": 1,
+    "abstain": false
+  },
+  {
+    "orgId": "org-beta",
+    "query": "Do we offer free helicopter delivery?",
+    "expectedDocument": null,
+    "expectedLine": null,
+    "abstain": true
+  }
+]
