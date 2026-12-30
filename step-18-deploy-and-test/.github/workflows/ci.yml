@@ -1,0 +1,48 @@
+name: Step 18 CI/CD
+
+on:
+  push:
+    paths:
+      - "step-18-deploy-and-test/**"
+  pull_request:
+    paths:
+      - "step-18-deploy-and-test/**"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run check:arch
+      - run: npm run evals
+      - run: npm run typecheck
+      - run: npm test
+
+  deploy-staging-and-prod:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.ENABLE_CF_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-18-deploy-and-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run deploy:staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: npm run smoke -- https://learn-mcp-step-18-staging.fahadkhanreal.workers.dev
+      - run: npm run deploy:production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - run: npm run smoke -- https://learn-mcp-step-18.fahadkhanreal.workers.dev
